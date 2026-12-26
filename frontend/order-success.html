@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Order placed | Xiorah</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" href="images/logo-mark.png">
+</head>
+<body data-page="order-success">
+  <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html"><img src="images/logo-mark.png" alt="" height="44"> Xiorah</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge text-bg-primary" id="cartCount">0</span></a></li></ul></div>
+    </div>
+  </nav>
+  <main>
+<div class="container py-4" style="max-width:560px"><div class="text-center"><h1>Thank you!</h1><p>Your order ID is</p><p class="display-6" id="orderId"></p>
+<a class="btn btn-success" id="waTrack" target="_blank" rel="noopener">Track on WhatsApp</a></div>
+<hr class="my-4"><h2 class="h4">Check order status</h2><form id="trackForm"><label class="form-label" for="trackId">Order ID</label><input class="form-control mb-3" id="trackId" type="text" required><label class="form-label" for="trackPhone">Phone used for the order</label><input class="form-control mb-3" id="trackPhone" type="tel" required><button class="btn btn-brand">Check</button></form><p class="mt-3" id="trackResult"></p></div>
+  </main>
+  <footer class="site-footer text-center py-4 px-3 mt-5">
+    <p class="mb-1">Real Stock. Honest Prices. Delivery Across Pakistan.</p>
+    <p class="mb-1">Karachi &middot; <a href="https://wa.me/923188765526">WhatsApp 0318 8765526</a> &middot; <a href="mailto:xiorah98@gmail.com">xiorah98@gmail.com</a></p>
+    <p class="mb-1"><a href="https://instagram.com/Xiorah98" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://tiktok.com/@xiorah2" target="_blank" rel="noopener">TikTok</a></p>
+    <small>Free delivery in Karachi &middot; Rs 500 outside Karachi &middot; 1 week warranty &middot; &copy; Xiorah</small>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

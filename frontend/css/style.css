@@ -1,0 +1,14 @@
+:root { --navy: #091747; --royal: #0d2c8e; --sapphire: #1746a2; --blue: #3b82f6; --sky: #7db2ff; --ice: #e6f0ff; }
+body { background: var(--ice); color: var(--navy); min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.brand { font-family: Georgia, serif; color: #000 !important; display: flex; align-items: center; gap: .4rem; }
+.hero { background: radial-gradient(circle at top, var(--sapphire), var(--navy) 70%); padding: 56px 0; }
+.hero-logo { width: 190px; max-width: 60%; border-radius: 1rem; background: #fff; }
+.btn-brand { background: var(--royal); border-color: var(--royal); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--sapphire); color: #fff; }
+.card { border-color: var(--sky); }
+.site-footer { background: var(--navy); color: var(--ice); }
+.site-footer a { color: var(--sky); }
+.watch-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; }
+.placeholder-img { display: flex; align-items: center; justify-content: center; color: var(--sapphire); letter-spacing: .3em; }
+.thumb { width: 70px; height: 70px; object-fit: cover; cursor: pointer; }
