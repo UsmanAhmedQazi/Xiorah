@@ -79,9 +79,14 @@ const pages = {
         <div class="d-flex justify-content-between"><strong>${esc(o.orderId)}</strong><span>${new Date(o.createdAt).toLocaleString()}</span></div>
         <div>${esc(o.customer.name)} &middot; ${esc(o.customer.phone)}<br>${esc(o.customer.address)}<br>${o.customer.city === 'outside' ? 'Outside Karachi (delivery Rs 500)' : 'Karachi (free delivery)'}</div>
         <ul class="my-2">${o.items.map(i => `<li>${esc(i.name)} x ${i.qty}</li>`).join('')}</ul>
+        <p class="mb-2">${o.paymentMethod === 'online' ? `Online &middot; ID <span class="code">${esc(o.transactionId)}</span> &middot; <strong>${o.paymentStatus === 'paid' ? 'Payment confirmed' : 'CHECK PAYMENT'}</strong> ${o.paymentStatus === 'paid' || o.status === 'cancelled' ? '' : `<button class="btn btn-sm btn-brand" data-paid="${o._id}">Mark paid</button>`}` : 'Cash on Delivery'}</p>
         <div class="d-flex justify-content-between align-items-center"><strong>${money(o.total)}</strong>
         <select class="form-select w-auto" data-id="${o._id}" aria-label="Status" ${o.status === 'cancelled' ? 'disabled' : ''}>
         ${STATUSES.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div></div>`).join('') || '<p>No orders yet.</p>';
+    };
+    $('orders').onclick = async e => {
+      const id = e.target.dataset.paid;
+      if (id && confirm('Have you seen this money in your account?')) { await api('/orders/' + id, { method: 'PUT', body: { paymentStatus: 'paid' } }); await load(); }
     };
     $('orders').onchange = async e => { await api('/orders/' + e.target.dataset.id, { method: 'PUT', body: { status: e.target.value } }); await load(); };
     await load();

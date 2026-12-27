@@ -15,6 +15,9 @@ module.exports = mongoose.model('Order', new mongoose.Schema({
     price: Number,
     qty: Number
   }],
+  paymentMethod: { type: String, enum: ['cod', 'online'], default: 'cod' },
+  transactionId: { type: String, trim: true, maxlength: 40, default: '' },
+  paymentStatus: { type: String, enum: ['unpaid', 'paid'], default: 'unpaid' },
   delivery: Number,
   total: Number,
   status: { type: String, enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'], default: 'pending' }
